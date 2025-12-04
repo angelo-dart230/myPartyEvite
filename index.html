@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Nightwave Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+    
+</head>
+
+<body>
+  <section class="top-wrap">
+    <div class="left">
+      <h1 class="evite-title">Neon Nightwave Party</h1>
+      <p class="evite-tag">Electric Color • Retro Beats • Zero Gravity Vibes</p>
+
+      <div class="info-block">
+        <p><strong>Date:</strong> April 12, 2026</p>
+        <p><strong>Time:</strong> 8:00 PM – Midnight</p>
+        <p><strong>Location:</strong> 99 Spectrum Ave, Philadelphia, PA</p>
+      </div>
+
+      <p class="desc">Step into a world of neon glow and retro-futuristic beats. Expect immersive lighting, atmospheric visuals, and a dance floor that feels like drifting through a dream. Bring your best energy—this night is built for movement.</p>
+
+      <button class="rsvp-btn">RSVP</button>
+      <p class="host">Hosted by AJ — Contact: guilianaa1@lasalle.edu</p>
+    </div>
+
+    <div class="right">
+      <div id="p5-holder"></div>
+    </div>
+  </section>
+
+  <script>
+    //floating neon orbs
+    let orbs = [];
+
+    function setup() {
+      let canvas = createCanvas(380, 300);
+      canvas.parent("p5-holder");
+
+      for (let i = 0; i < 30; i++) {
+        orbs.push({
+          x: random(width),
+          y: random(height),
+          size: random(15, 40),
+          r: random(120, 255),
+          g: random(50, 200),
+          b: random(200, 255),
+          speed: random(0.3, 1.2)
+        });
+      }
+    }
+
+    function draw() {
+      background(10, 5, 25);
+      noStroke();
+
+      for (let o of orbs) {
+        fill(o.r, o.g, o.b, 170);
+        ellipse(o.x, o.y, o.size);
+
+        o.y -= o.speed;
+        if (o.y < -20) {
+          o.y = height + 20;
+          o.x = random(width);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
